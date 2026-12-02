@@ -94,6 +94,9 @@ h3{font-size:15px;margin:14px 0 8px}
 .res .hd{font-weight:700;margin-bottom:6px}
 .exp{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .exp p{margin:0 0 8px}
+.exp .vn>div{white-space:pre-line;margin-top:4px;line-height:1.6}
+.exp .cq{margin-top:10px}
+.exp .cq blockquote{margin:4px 0 0;padding:6px 12px;border-left:3px solid var(--line);font-style:italic;color:var(--ink,inherit);font-size:14.5px;line-height:1.55}
 .exp .src{font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
 details{margin-top:8px}
 summary{cursor:pointer;color:var(--pri);font-weight:600;font-size:13.5px}
@@ -715,7 +718,8 @@ function renderQ1(){
 }
 function explainHTML(q){
   let h = `<div class="exp">`;
-  if(q.vn) h += `<p><b>Giải thích:</b> ${esc(q.vn)}</p>`;
+  if(q.vn) h += `<div class="vn"><b>Giải thích</b><div>${esc(q.vn)}</div></div>`;
+  if(q.cq) h += `<div class="cq"><b>Trích sách</b><blockquote>“${esc(q.cq)}”</blockquote></div>`;
   if(q.en) h += q.vn ? `<details><summary>Gleim explanation (EN)</summary><div>${esc(q.en)}</div></details>` : `<p><b>Gleim explanation:</b> ${esc(q.en)}</p>`;
   if(q.fn) h += `<p style="margin-top:8px"><b>Ghi chú của Fit:</b> ${esc(q.fn)}</p>`;
   h += `<div class="src">📖 Dẫn chứng: ${esc(q.c)}</div>`;
@@ -978,7 +982,7 @@ initCloud();
 </script>
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbxjjoIiPpYb-UE6NoyAkx4QRtxVJHpXOGpOyBmpoaZzWYtmaJi2HrOuy_mD-CcIRKv9Zg/exec";
-const WRAP = {"hanguyen": {"n": "Hanguyen", "iv": "y0qDxoUiatyhThnA", "ct": "5zATEPzRq8GRn4q7pM/yl3zHqlQegmxjSZXQ1Wbkk6sOKEvN6AjKOMIizHktYOk9"}, "phuongtran": {"n": "Phuongtran", "iv": "xKr9d8pspY9bMUb+", "ct": "sMmnyzz3QmoD5R7//Ru+pdvNFbBth2AYsT2dXoiMtEWq/MEwGx0ifINKS12lIF8t"}};
+const WRAP = {"hanguyen": {"n": "Hanguyen", "iv": "KYjLFTETvdiGgQj9", "ct": "OhI1IEg/IvYKfLzFYb4/+rZNlabJtXDZS6yeoyf1ZjrYjb0thco220YI4aU84q34"}, "phuongtran": {"n": "Phuongtran", "iv": "Hmjk5PLO9MMA9TQC", "ct": "fKXASeGbzvL9EHGI1FwJQZ9cpcrHQJ7EpvTZVKDgWaeGO20+Q1TMaohHjkI6Ocq1"}};
 const ITER = 150000;
 const AUTHK = 'cmaP1_web_auth';
 const u8 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
